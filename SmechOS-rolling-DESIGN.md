@@ -335,8 +335,12 @@ rpm.smechlabs.org/
   **Label (Smech, 2026-12-30): the date it was made**, exactly like a regular snapshot, not its parent's date. Made on
   2027-01-15, it is `SmechOS Snappy 20270115`.
 
-  Proposed, not yet decided: the changes are built against the parent snapshot, not against current
-  `rolling`; the same gates apply as for any build; a change that `rolling` needs too goes there through `rolling-testing` as usual.
+  **Build base (Smech, 2026-12-30):** the changes are built against the **parent snapshot**, not against current `rolling`.
+
+  **No gates (Smech, 2026-12-30):** the holding period and promotion gate that apply to builds on their way to `rolling`
+  are skipped. It is a snapshot of another snapshot and never touches `rolling`. A change that `rolling` needs too goes
+  there separately, through `rolling-testing` and the gate as usual.
+
   Not built yet: `smechos-repo` has no duplicate or thaw command.
 - **Snappy: immutable snapshots, and the Evert (Smech, 2026-12-19).** **Only `rolling` is snapshotted** (never
   `rolling-testing`; Smech, 2026-12-19). The snapshots are **immutable**, stored in the repository destination **`snappy`** (`rpm.smechlabs.org/snappy/<YYYYMMDD>/<arch>/`;
