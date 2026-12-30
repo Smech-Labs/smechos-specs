@@ -318,7 +318,23 @@ rpm.smechlabs.org/
   usual); Snappy keeps the bug and picks up the fix only in the next snapshot window. Consequences: no security or
   fix channel for Snappy (it is a fixed point, not a maintained branch), the revert tooling never writes into
   a snapshot, and a user who needs a fix pivots to the newest snapshot or back to `rolling`.
-  A snapshot is frozen in time and **never thaws** (Smech, 2026-12-19).
+  A snapshot is frozen in time and **never thaws** (Smech, 2026-12-19). A fix can only arrive as a new snapshot,
+  either the next regular one or a Snappy-Made Snappy Snapshot (below).
+- **Snappy-Made Snappy Snapshots (Smech, 2026-12-30).** A snapshot made **by hand out of an existing snapshot**, to
+  ship specific changes when there is a critical vulnerability. Example: OpenSSL in a snapshot is vulnerable. A regular
+  snapshot would close the `rolling-testing` queue for one security fix; this does not touch that queue.
+  Steps:
+  1. **Duplicate** the parent snapshot. The parent itself stays frozen and is never changed.
+  2. **Thaw** the duplicate.
+  3. **Add** only the specific changes (the fixed packages and whatever they require, such as a soname cohort).
+  4. **Build the release package** for the new snapshot, the same way as for a regular snapshot, with the other
+     identity packages and the provenance files. Provenance also records the parent snapshot, what changed and why.
+  5. **Freeze** it. From then on it is as immutable as any snapshot.
+
+  Proposed, not yet decided: the label is the parent's date with a counter (`20261219.1`, then `.2`), so it sorts after
+  its parent and before the next regular snapshot; the fix is built against the parent snapshot, not against current
+  `rolling`; the same gates apply as for any build; the fix also goes to `rolling` through `rolling-testing` as usual.
+  Not built yet: `smechos-repo` has no duplicate or thaw command.
 - **Snappy: immutable snapshots, and the Evert (Smech, 2026-12-19).** **Only `rolling` is snapshotted** (never
   `rolling-testing`; Smech, 2026-12-19). The snapshots are **immutable**, stored in the repository destination **`snappy`** (`rpm.smechlabs.org/snappy/<YYYYMMDD>/<arch>/`;
   now, or as soon as the infrastructure exists). A system may **pivot** from the continuously moving `rolling` to a
