@@ -332,8 +332,10 @@ rpm.smechlabs.org/
      identity packages and the provenance files. Provenance also records the parent snapshot, what changed and why.
   5. **Freeze** it. From then on it is as immutable as any snapshot.
 
-  Proposed, not yet decided: the label is the parent's date with a counter (`20261219.1`, then `.2`), so it sorts after
-  its parent and before the next regular snapshot; the changes are built against the parent snapshot, not against current
+  **Label (Smech, 2026-12-30): the date it was made**, exactly like a regular snapshot, not its parent's date. Made on
+  2027-01-15, it is `SmechOS Snappy 20270115`.
+
+  Proposed, not yet decided: the changes are built against the parent snapshot, not against current
   `rolling`; the same gates apply as for any build; a change that `rolling` needs too goes there through `rolling-testing` as usual.
   Not built yet: `smechos-repo` has no duplicate or thaw command.
 - **Snappy: immutable snapshots, and the Evert (Smech, 2026-12-19).** **Only `rolling` is snapshotted** (never
